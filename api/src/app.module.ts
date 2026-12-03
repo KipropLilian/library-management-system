@@ -1,7 +1,13 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { PrismaModule } from './prisma/prisma.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { GenresModule } from './genres/genres.module';
+import { BooksModule } from './books/books.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,6 +21,14 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'api',
     }),
+    // Named 'default' so @Throttle({ default: ... }) on a route can override it.
+    // Not applied globally; a route opts in with @UseGuards(ThrottlerGuard).
+    ThrottlerModule.forRoot([{ name: 'default', ttl: 60_000, limit: 100 }]),
+    PrismaModule,
+    AuthModule,
+    UsersModule,
+    GenresModule,
+    BooksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
