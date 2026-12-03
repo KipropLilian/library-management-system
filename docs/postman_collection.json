@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "Library Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (PATRON)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"patron@example.com\",\n  \"name\": \"Test Patron\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.accessToken) pm.collectionVariables.set('token', j.accessToken);"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"librarian@example.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "Get Profile", "request": { "method": "GET", "url": "{{baseUrl}}/users/profile" } }
+      ]
+    },
+    {
+      "name": "Genres",
+      "item": [
+        { "name": "List Genres", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/genres" } },
+        { "name": "Get Genre", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/genres/1" } },
+        {
+          "name": "Create Genre (LIBRARIAN)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/genres",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Poetry\"\n}" }
+          }
+        },
+        {
+          "name": "Update Genre (LIBRARIAN)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/genres/1",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sci-Fi\"\n}" }
+          }
+        },
+        { "name": "Delete Genre (LIBRARIAN)", "request": { "method": "DELETE", "url": "{{baseUrl}}/genres/1" } }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "List Books (genreId, search, page, limit)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/books?genreId=2&search=dune&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["books"],
+              "query": [
+                { "key": "genreId", "value": "2" },
+                { "key": "search", "value": "dune" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        { "name": "Get Book", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/books/1" } },
+        {
+          "name": "Create Book (LIBRARIAN)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/books",
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Dune\",\n  \"author\": \"Frank Herbert\",\n  \"isbn\": \"9780441172719\",\n  \"publishedYear\": 1965,\n  \"totalCopies\": 3,\n  \"genreId\": 2\n}" }
+          }
+        },
+        {
+          "name": "Update Book (LIBRARIAN)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/books/1",
+            "body": { "mode": "raw", "raw": "{\n  \"totalCopies\": 5\n}" }
+          }
+        },
+        { "name": "Delete Book (LIBRARIAN)", "request": { "method": "DELETE", "url": "{{baseUrl}}/books/1" } }
+      ]
+    }
+  ]
+}
