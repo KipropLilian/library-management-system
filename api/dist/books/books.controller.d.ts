@@ -12,8 +12,8 @@ export declare class BooksController {
                 id: number;
             };
         } & {
-            id: number;
             createdAt: Date;
+            id: number;
             genreId: number;
             title: string;
             author: string;
@@ -34,8 +34,8 @@ export declare class BooksController {
             id: number;
         };
     } & {
-        id: number;
         createdAt: Date;
+        id: number;
         genreId: number;
         title: string;
         author: string;
@@ -44,8 +44,8 @@ export declare class BooksController {
         totalCopies: number;
     }>;
     create(dto: CreateBookDto): import("@prisma/client").Prisma.Prisma__BookClient<{
-        id: number;
         createdAt: Date;
+        id: number;
         genreId: number;
         title: string;
         author: string;
@@ -54,8 +54,8 @@ export declare class BooksController {
         totalCopies: number;
     }, never, import("@prisma/client/runtime/library").DefaultArgs, import("@prisma/client").Prisma.PrismaClientOptions>;
     update(id: number, dto: UpdateBookDto): Promise<{
-        id: number;
         createdAt: Date;
+        id: number;
         genreId: number;
         title: string;
         author: string;
@@ -64,8 +64,8 @@ export declare class BooksController {
         totalCopies: number;
     }>;
     remove(id: number): Promise<{
-        id: number;
         createdAt: Date;
+        id: number;
         genreId: number;
         title: string;
         author: string;

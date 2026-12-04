@@ -10,7 +10,7 @@ export class BooksService {
   constructor(private readonly prisma: PrismaService) {}
 
   async findAll(query: QueryBooksDto) {
-    const { genreId, search, page, limit } = query;
+    const { genreId, search, sort, page, limit } = query;
 
     const where: Prisma.BookWhereInput = {};
     if (genreId) where.genreId = genreId;
@@ -26,7 +26,8 @@ export class BooksService {
         where,
         skip: (page - 1) * limit,
         take: limit,
-        orderBy: { id: 'asc' },
+        // Secondary sort on id keeps pages stable when titles or authors repeat.
+        orderBy: sort ? [{ [sort]: 'asc' }, { id: 'asc' }] : { id: 'asc' },
         include: { genre: true },
       }),
       this.prisma.book.count({ where }),

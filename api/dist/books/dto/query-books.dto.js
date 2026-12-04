@@ -13,12 +13,18 @@ exports.QueryBooksDto = void 0;
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class QueryBooksDto {
+    sort;
     genreId;
     search;
     page = 1;
     limit = 10;
 }
 exports.QueryBooksDto = QueryBooksDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsIn)(['title', 'author']),
+    __metadata("design:type", String)
+], QueryBooksDto.prototype, "sort", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Number),
