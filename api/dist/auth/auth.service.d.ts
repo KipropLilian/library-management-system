@@ -10,9 +10,9 @@ export declare class AuthService {
         user: {
             email: string;
             name: string;
+            id: number;
             role: import("@prisma/client").$Enums.Role;
             createdAt: Date;
-            id: number;
         };
         accessToken: string;
     }>;
@@ -20,9 +20,9 @@ export declare class AuthService {
         user: {
             email: string;
             name: string;
+            id: number;
             role: import("@prisma/client").$Enums.Role;
             createdAt: Date;
-            id: number;
         };
         accessToken: string;
     }>;

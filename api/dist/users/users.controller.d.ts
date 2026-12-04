@@ -10,8 +10,8 @@ export declare class UsersController {
     }): import("@prisma/client").Prisma.Prisma__UserClient<{
         email: string;
         name: string;
+        id: number;
         role: import("@prisma/client").$Enums.Role;
         createdAt: Date;
-        id: number;
     } | null, null, import("@prisma/client/runtime/library").DefaultArgs, import("@prisma/client").Prisma.PrismaClientOptions>;
 }
