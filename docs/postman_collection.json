@@ -4,10 +4,25 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3000" },
-    { "key": "token", "value": "" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
   ],
-  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
   "item": [
     {
       "name": "Auth",
@@ -15,22 +30,53 @@
         {
           "name": "Register (PATRON)",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": "{{baseUrl}}/auth/register",
-            "body": { "mode": "raw", "raw": "{\n  \"email\": \"patron@example.com\",\n  \"name\": \"Test Patron\",\n  \"password\": \"password123\"\n}" }
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patron@example.com\",\n  \"name\": \"Test Patron\",\n  \"password\": \"password123\"\n}"
+            }
           }
         },
         {
           "name": "Login",
-          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const j = pm.response.json();", "if (j.accessToken) pm.collectionVariables.set('token', j.accessToken);"] } }],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.accessToken) pm.collectionVariables.set('token', j.accessToken);"
+                ]
+              }
+            }
+          ],
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": "{{baseUrl}}/auth/login",
-            "body": { "mode": "raw", "raw": "{\n  \"email\": \"librarian@example.com\",\n  \"password\": \"password123\"\n}" }
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"librarian@example.com\",\n  \"password\": \"password123\"\n}"
+            }
           }
         }
       ]
@@ -38,33 +84,79 @@
     {
       "name": "Users",
       "item": [
-        { "name": "Get Profile", "request": { "method": "GET", "url": "{{baseUrl}}/users/profile" } }
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users/profile"
+          }
+        }
       ]
     },
     {
       "name": "Genres",
       "item": [
-        { "name": "List Genres", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/genres" } },
-        { "name": "Get Genre", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/genres/1" } },
+        {
+          "name": "List Genres",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/genres"
+          }
+        },
+        {
+          "name": "Get Genre",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/genres/1"
+          }
+        },
         {
           "name": "Create Genre (LIBRARIAN)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": "{{baseUrl}}/genres",
-            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Poetry\"\n}" }
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Poetry\"\n}"
+            }
           }
         },
         {
           "name": "Update Genre (LIBRARIAN)",
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": "{{baseUrl}}/genres/1",
-            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sci-Fi\"\n}" }
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sci-Fi\"\n}"
+            }
           }
         },
-        { "name": "Delete Genre (LIBRARIAN)", "request": { "method": "DELETE", "url": "{{baseUrl}}/genres/1" } }
+        {
+          "name": "Delete Genre (LIBRARIAN)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/genres/1"
+          }
+        }
       ]
     },
     {
@@ -73,41 +165,223 @@
         {
           "name": "List Books (genreId, search, page, limit)",
           "request": {
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/books?genreId=2&search=dune&page=1&limit=10",
-              "host": ["{{baseUrl}}"],
-              "path": ["books"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books"
+              ],
               "query": [
-                { "key": "genreId", "value": "2" },
-                { "key": "search", "value": "dune" },
-                { "key": "page", "value": "1" },
-                { "key": "limit", "value": "10" }
+                {
+                  "key": "genreId",
+                  "value": "2"
+                },
+                {
+                  "key": "search",
+                  "value": "dune"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
               ]
             }
           }
         },
-        { "name": "Get Book", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/books/1" } },
+        {
+          "name": "Get Book",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "url": "{{baseUrl}}/books/1"
+          }
+        },
         {
           "name": "Create Book (LIBRARIAN)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": "{{baseUrl}}/books",
-            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Dune\",\n  \"author\": \"Frank Herbert\",\n  \"isbn\": \"9780441172719\",\n  \"publishedYear\": 1965,\n  \"totalCopies\": 3,\n  \"genreId\": 2\n}" }
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Dune\",\n  \"author\": \"Frank Herbert\",\n  \"isbn\": \"9780441172719\",\n  \"publishedYear\": 1965,\n  \"totalCopies\": 3,\n  \"genreId\": 2\n}"
+            }
           }
         },
         {
           "name": "Update Book (LIBRARIAN)",
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": "{{baseUrl}}/books/1",
-            "body": { "mode": "raw", "raw": "{\n  \"totalCopies\": 5\n}" }
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"totalCopies\": 5\n}"
+            }
           }
         },
-        { "name": "Delete Book (LIBRARIAN)", "request": { "method": "DELETE", "url": "{{baseUrl}}/books/1" } }
+        {
+          "name": "Delete Book (LIBRARIAN)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/books/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Borrowing",
+      "item": [
+        {
+          "name": "Create Borrow Requests from Reading List (PATRON)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/borrow-requests",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookIds\": [\n    1,\n    2\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "My Borrow Requests (PATRON)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/borrow-requests/mine"
+          }
+        },
+        {
+          "name": "List Borrow Requests (LIBRARIAN, ?status=PENDING)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/borrow-requests?status=PENDING"
+          }
+        },
+        {
+          "name": "Approve Request (LIBRARIAN)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/borrow-requests/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Mark Borrowed (LIBRARIAN)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/borrow-requests/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"BORROWED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Return Late (LIBRARIAN, backdated due date)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/borrow-requests/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RETURNED\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Book a Space (PATRON)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"spaceId\": 1,\n  \"startsAt\": \"2027-01-15T10:00:00.000Z\",\n  \"endsAt\": \"2027-01-15T12:00:00.000Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Overlapping Booking Returns 409 (PATRON)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"spaceId\": 1,\n  \"startsAt\": \"2027-01-15T11:00:00.000Z\",\n  \"endsAt\": \"2027-01-15T13:00:00.000Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "All Bookings (LIBRARIAN)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings"
+          }
+        }
       ]
     }
   ]
