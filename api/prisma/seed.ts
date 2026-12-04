@@ -45,6 +45,17 @@ async function main() {
     skipDuplicates: true,
   });
 
+  // Bookable spaces. Upserted by name so re-running the seed is safe.
+  const spaces = [
+    { name: 'Study Room A', capacity: 4 },
+    { name: 'Study Room B', capacity: 6 },
+    { name: 'Quiet Reading Hall', capacity: 40 },
+    { name: 'Media Lab', capacity: 2 },
+  ];
+  for (const space of spaces) {
+    await prisma.space.upsert({ where: { name: space.name }, update: { capacity: space.capacity }, create: space });
+  }
+
   const counts = await prisma.genre.findMany({
     select: { name: true, _count: { select: { books: true } } },
   });
