@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getJson } from '../api.js';
+import ReadingListButton from '../components/ReadingListButton.jsx';
 
 export default function BookDetail() {
   const { id } = useParams();
@@ -87,6 +88,9 @@ export default function BookDetail() {
           <dt>Added to catalog</dt>
           <dd>{new Date(book.createdAt).toLocaleDateString()}</dd>
         </dl>
+        <div className="detail-actions">
+          <ReadingListButton book={book} />
+        </div>
       </article>
     </>
   );

@@ -103,3 +103,28 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
   .skeleton { animation: none; }
   .book-card { transition: none; }
 }
+
+/* ---- Week 4: navigation, auth forms, reading list, booking ---- */
+.navbar { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.nav-links a { color: var(--accent); text-decoration: none; }
+.nav-links a.active { font-weight: 700; text-decoration: underline; }
+.nav-links button { padding: 0.35rem 0.7rem; }
+.muted { color: var(--muted); }
+
+.book-card-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
+.book-card-wrap .book-card { flex: 1; }
+.list-button { width: 100%; font-size: 0.9rem; }
+
+.auth-card, .booking-card { max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; }
+.booking-card { max-width: 520px; }
+.stack { display: flex; flex-direction: column; gap: 0.9rem; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.form-error { color: #a12c2c; margin: 0; }
+.notice { margin-top: 1.25rem; padding: 1rem; border-radius: 8px; background: #e8eef5; }
+.notice p { margin: 0.4rem 0 0; }
+
+.list { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.list-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 1rem; }
+.detail-actions { margin-top: 1.25rem; }
+.detail-actions button { width: auto; }
