@@ -18,7 +18,7 @@ let BooksService = class BooksService {
         this.prisma = prisma;
     }
     async findAll(query) {
-        const { genreId, search, page, limit } = query;
+        const { genreId, search, sort, page, limit } = query;
         const where = {};
         if (genreId)
             where.genreId = genreId;
@@ -33,7 +33,7 @@ let BooksService = class BooksService {
                 where,
                 skip: (page - 1) * limit,
                 take: limit,
-                orderBy: { id: 'asc' },
+                orderBy: sort ? [{ [sort]: 'asc' }, { id: 'asc' }] : { id: 'asc' },
                 include: { genre: true },
             }),
             this.prisma.book.count({ where }),
